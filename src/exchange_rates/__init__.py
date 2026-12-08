@@ -1,0 +1,1 @@
+"""Country exchange-rate application."""

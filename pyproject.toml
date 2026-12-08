@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "country-exchange-rates"
+version = "0.1.0"
+description = "Country exchange-rate API and replayable ingestion pipeline"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "requests>=2,<3",
+  "fastapi>=0.162.5,<1",
+  "starlette>=1.3.1,<2",
+  "uvicorn>=0.34,<1",
+  "psycopg[binary,pool]>=3.2,<4",
+  "google-cloud-storage>=3,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "httpx>=0.28,<1", "duckdb>=2,<3", "build>=1,<2"]
+
+[project.scripts]
+exchange-api = "exchange_rates.api.serve:main"
+exchange-ingest = "exchange_rates.ingestion.cli:main"
+exchange-migrate = "exchange_rates.database.migrate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/exchange_rates/database" = ["database/permissions.sql"]
+"share/exchange_rates/database/migrations" = ["database/migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

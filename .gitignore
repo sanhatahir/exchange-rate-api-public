@@ -1,0 +1,39 @@
+# Local environment variables and API credentials
+.env
+.env.*
+!.env.example
+
+# Keep data directories through placeholders, but ignore their contents.
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+
+# Generated DuckDB databases and write-ahead logs.
+*.duckdb
+*.duckdb.wal
+
+# Generated Python bytecode.
+__pycache__/
+*.pyc
+
+# Local environments and test/build artifacts.
+.venv*/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.local-postgres/
+.test-tmp*/
+
+# Terraform local state, plans, provider binaries, and local configuration.
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.json
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
